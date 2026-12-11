@@ -121,7 +121,7 @@ form.addEventListener('submit',async e=>{
  if(erros.length){st.className='err';st.textContent='Corrija: '+erros.join(', ')+'.';return;}
  const btn=form.querySelector('button');btn.disabled=true;st.textContent='Enviando...';
  try{
-  const r=await fetch('contato.php',{method:'POST',body:f});
+  const r=await fetch('api/contato.php',{method:'POST',body:f});
   const j=await r.json();
   if(!r.ok||!j.ok)throw new Error((j.erros||['Falha ao enviar.']).join(' '));
   st.textContent='Pedido #'+j.id+' registrado.';
