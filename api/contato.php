@@ -113,7 +113,7 @@ $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
 
 if ($httpCode < 200 || $httpCode >= 300) {
-    resposta(500, ['ok' => false, 'erros' => ['Erro ao salvar no Supabase. Verifique URL, Key e se o RLS está desativado.']]);
+    resposta(500, ['ok' => false, 'erros' => ['Erro Supabase (' . $httpCode . '): ' . $res]]);
 }
 
 $registro = json_decode((string)$res, true);
