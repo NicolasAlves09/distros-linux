@@ -103,7 +103,6 @@ curl_setopt_array($ch, [
     CURLOPT_POSTFIELDS     => json_encode($dadosSupabase, JSON_UNESCAPED_UNICODE),
     CURLOPT_HTTPHEADER     => [
         "apikey: $supabaseKey",
-        "Authorization: Bearer $supabaseKey",
         "Content-Type: application/json",
         "Prefer: return=representation"
     ],
