@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Distros Linux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Manual de Distros Linux</h1>
+  <p>Comandos, aplicativos, configurações e notas das 10 distribuições mais usadas. Escolha uma na lista e copie o que precisar.</p>
+  <a class="cta" href="#consultoria">Não sabe qual escolher? Peça uma recomendação</a>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Distribuições"><ul id="lista"></ul></nav>
+  <main id="manual" tabindex="-1"></main>
+</div>
+
+<section id="consultoria" class="biz">
+  <div class="biz-txt">
+    <h2>Consultoria gratuita de escolha de distro</h2>
+    <p>Nosso serviço: você responde 5 perguntas e recebe na hora a distro mais indicada para o seu perfil. Seu pedido fica registrado para a equipe enviar, por e-mail, um roteiro de instalação personalizado.</p>
+  </div>
+  <form id="form" novalidate>
+    <label class="wide">ID do Pedido (preencha apenas se quiser alterar um pedido já feito)
+      <input name="id" type="number" min="1" placeholder="Deixe vazio para novo pedido ou digite o número #ID para alterar">
+    </label>
+    <label>Nome<input name="nome" required minlength="2" maxlength="80" autocomplete="name"></label>
+    <label>E-mail<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Seu nível com Linux
+      <select name="nivel" required><option value="">Selecione</option><option value="iniciante">Iniciante</option><option value="intermediario">Intermediário</option><option value="avancado">Avançado</option></select></label>
+    <label>Uso principal
+      <select name="uso" required><option value="">Selecione</option><option value="escritorio">Escritório e estudos</option><option value="programacao">Programação</option><option value="jogos">Jogos</option><option value="servidor">Servidor</option><option value="seguranca">Segurança e redes</option></select></label>
+    <label>Seu computador
+      <select name="hardware" required><option value="">Selecione</option><option value="antigo">Antigo ou modesto</option><option value="moderno">Moderno</option></select></label>
+    <label>Você prefere
+      <select name="preferencia" required><option value="">Selecione</option><option value="estabilidade">Estabilidade</option><option value="novidades">Novidades</option></select></label>
+    <label class="wide">Observações (opcional)<textarea name="mensagem" rows="3" maxlength="500"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Receber recomendação</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+  <div id="resultado" hidden></div>
+</section>
+<footer>Manual de Distros Linux. Confira sempre a documentação oficial de cada distro.</footer>
+<script src="app.js"></script>
+</body>
+</html>
